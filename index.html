@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-grid">
+    
+    <!-- Stats Row -->
+    <div class="stats-container">
+        <div class="stat-card glass-panel">
+            <div class="stat-icon text-primary"><i class="fa-solid fa-expand"></i></div>
+            <div class="stat-info">
+                <h3>Total Scans</h3>
+                <p class="stat-value">{{ total_scans }}</p>
+            </div>
+        </div>
+        <div class="stat-card glass-panel">
+            <div class="stat-icon text-success"><i class="fa-solid fa-check-circle"></i></div>
+            <div class="stat-info">
+                <h3>Genuine Notes</h3>
+                <p class="stat-value">{{ genuine_count }}</p>
+            </div>
+        </div>
+        <div class="stat-card glass-panel">
+            <div class="stat-icon text-danger"><i class="fa-solid fa-times-circle"></i></div>
+            <div class="stat-info">
+                <h3>Counterfeit Notes</h3>
+                <p class="stat-value">{{ fake_count }}</p>
+            </div>
+        </div>
+        <div class="stat-card glass-panel">
+            <div class="stat-icon text-warning"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="stat-info">
+                <h3>System Accuracy</h3>
+                <p class="stat-value">{{ accuracy }}%</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content-split">
+        <!-- Upload Section -->
+        <div class="upload-section glass-panel">
+            <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Currency Image</h2>
+            <p class="subtitle">Upload a clear image of a currency note for AI analysis.</p>
+            
+            <form id="uploadForm" class="upload-form">
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-image drop-icon"></i>
+                    <span class="drop-text">Drag & Drop image here or <span class="highlight">Browse</span></span>
+                    <input type="file" id="fileInput" name="file" accept="image/*" hidden>
+                </div>
+                
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="imagePreview" src="" alt="Preview">
+                    <button type="button" class="btn btn-secondary btn-sm" id="removeBtn"><i class="fa-solid fa-trash"></i> Remove</button>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-4" id="analyzeBtn" disabled>
+                    <i class="fa-solid fa-microchip"></i> Analyze Note
+                </button>
+            </form>
+
+            <div class="loader-container" id="loader" style="display: none;">
+                <div class="scanning-bar"></div>
+                <div class="loader-text">AI is analyzing security features...</div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section glass-panel" id="resultsPanel">
+            <div class="empty-state" id="emptyState">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <p>Upload an image to see analysis results.</p>
+            </div>
+
+            <div class="result-content" id="resultContent" style="display: none;">
+                <div class="result-header">
+                    <h2>Analysis Result</h2>
+                    <div class="badge badge-lg" id="resultBadge">Genuine</div>
+                </div>
+
+                <div class="confidence-meter mt-4">
+                    <div class="meter-header">
+                        <span>Confidence Score</span>
+                        <span id="confidenceValue">98.5%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="confidenceFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <h3 class="mt-4 mb-2"><i class="fa-solid fa-layer-group"></i> Feature Extraction</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <img id="visGray" src="" alt="Grayscale">
+                        <span>Grayscale Map</span>
+                    </div>
+                    <div class="feature-card">
+                        <img id="visEdge" src="" alt="Edges">
+                        <span>Watermark & Threads</span>
+                    </div>
+                    <div class="feature-card">
+                        <img id="visEnhance" src="" alt="Enhanced">
+                        <span>Contrast Enhanced</span>
+                    </div>
+                </div>
+                
+                <p class="model-disclaimer mt-3">
+                    <i class="fa-solid fa-circle-info"></i> Predictions are based on CNN analysis of micro-printing, security threads, and watermarks.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

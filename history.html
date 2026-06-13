@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="glass-panel mt-4">
+    <div class="d-flex justify-between align-center mb-4">
+        <h2><i class="fa-solid fa-list"></i> Prediction History</h2>
+        <a href="/" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image File</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>#{{ record.id }}</td>
+                    <td>
+                        <div class="d-flex align-center gap-2">
+                            <i class="fa-solid fa-file-image text-muted"></i>
+                            {{ record.filename }}
+                        </div>
+                    </td>
+                    <td>
+                        {% if record.prediction == 'Genuine' %}
+                        <span class="badge badge-success"><i class="fa-solid fa-check"></i> {{ record.prediction }}</span>
+                        {% else %}
+                        <span class="badge badge-danger"><i class="fa-solid fa-xmark"></i> {{ record.prediction }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="confidence-mini">
+                            <div class="progress-bar mini">
+                                <div class="progress-fill {% if record.prediction == 'Genuine' %}fill-success{% else %}fill-danger{% endif %}" style="width: {{ record.confidence }}%"></div>
+                            </div>
+                            <span>{{ record.confidence }}%</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">{{ record.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4">No prediction history available yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
